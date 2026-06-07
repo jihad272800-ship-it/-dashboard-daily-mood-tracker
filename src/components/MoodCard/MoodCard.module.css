@@ -1,0 +1,312 @@
+.card {
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(23, 37, 65, 0.9) 100%);
+  border: 1px solid rgba(99, 179, 237, 0.15);
+  border-radius: 20px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--mood-color, #475569), transparent);
+  border-radius: 20px 20px 0 0;
+  transition: background 0.4s ease;
+}
+
+/* Header */
+.cardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.label {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.editBtn {
+  background: rgba(99, 179, 237, 0.1);
+  border: 1px solid rgba(99, 179, 237, 0.25);
+  color: #63b3ed;
+  font-size: 0.72rem;
+  padding: 0.28rem 0.65rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+.editBtn:hover {
+  background: rgba(99, 179, 237, 0.2);
+}
+
+/* Mood Picker Grid */
+.moodPicker {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+}
+
+.moodOption {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.55rem 0.3rem;
+  background: rgba(30, 41, 59, 0.6);
+  border: 1.5px solid rgba(99, 179, 237, 0.1);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.moodOption:hover:not(:disabled) {
+  background: rgba(30, 41, 59, 0.9);
+  border-color: rgba(99, 179, 237, 0.3);
+  transform: translateY(-2px);
+}
+
+.moodSelected {
+  transform: translateY(-2px);
+}
+
+.moodDisabled {
+  cursor: default;
+  opacity: 0.7;
+}
+
+.moodOptionEmoji {
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.moodOptionLabel {
+  font-size: 0.62rem;
+  color: #94a3b8;
+  font-weight: 500;
+  text-align: center;
+}
+
+/* Selected Mood Display */
+.selectedDisplay {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: rgba(30, 41, 59, 0.4);
+  border-radius: 14px;
+  padding: 0.9rem 1rem;
+  border: 1px solid rgba(99, 179, 237, 0.08);
+}
+
+.emojiWrapper {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.emoji {
+  font-size: 2.6rem;
+  position: relative;
+  z-index: 1;
+  animation: float 3s ease-in-out infinite;
+}
+
+.emojiGlow {
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  animation: pulse 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+
+.moodInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.moodNameRow {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.3rem;
+}
+
+.moodName {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0;
+  letter-spacing: -0.3px;
+}
+
+.badge {
+  font-size: 0.65rem;
+  font-weight: 600;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+
+.moodDescription {
+  font-size: 0.78rem;
+  color: #94a3b8;
+  line-height: 1.55;
+  margin: 0 0 0.6rem;
+}
+
+.scoreBar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.barSegment {
+  height: 5px;
+  flex: 1;
+  border-radius: 999px;
+  background: rgba(99, 179, 237, 0.1);
+  transition: background 0.3s ease;
+  max-width: 28px;
+}
+
+.barActive {
+  box-shadow: 0 0 6px rgba(99, 179, 237, 0.3);
+}
+
+.scoreValue {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #e2e8f0;
+  margin-left: 4px;
+  white-space: nowrap;
+}
+
+/* Note */
+.noteSection {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.noteLabel {
+  font-size: 0.75rem;
+  color: #64748b;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.noteLabelHint {
+  font-weight: 400;
+  font-style: italic;
+  color: #334155;
+}
+
+.noteInput {
+  background: rgba(15, 23, 42, 0.7);
+  border: 1px solid rgba(99, 179, 237, 0.15);
+  border-radius: 12px;
+  color: #e2e8f0;
+  font-size: 0.85rem;
+  font-family: inherit;
+  padding: 0.75rem 0.9rem;
+  resize: none;
+  line-height: 1.6;
+  transition: border-color 0.2s ease;
+  outline: none;
+}
+
+.noteInput::placeholder {
+  color: #334155;
+}
+
+.noteInput:focus {
+  border-color: rgba(99, 179, 237, 0.4);
+}
+
+.noteInput:disabled {
+  opacity: 0.7;
+  cursor: default;
+}
+
+.charCount {
+  font-size: 0.68rem;
+  color: #334155;
+  text-align: right;
+}
+
+/* Save Button */
+.saveBtn {
+  width: 100%;
+  padding: 0.75rem;
+  border: none;
+  border-radius: 12px;
+  color: #fff;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  letter-spacing: 0.2px;
+  transition: opacity 0.2s ease, transform 0.1s ease;
+  background: linear-gradient(135deg, #63b3ed, #9f7aea);
+}
+
+.saveBtn:hover:not(:disabled) {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.saveBtn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.saveBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Saved State */
+.savedNote {
+  text-align: center;
+  font-size: 0.78rem;
+  color: #4ade80;
+  background: rgba(74, 222, 128, 0.08);
+  border: 1px solid rgba(74, 222, 128, 0.2);
+  border-radius: 10px;
+  padding: 0.6rem;
+}
+
+@media (max-width: 480px) {
+  .moodPicker {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .moodOptionLabel {
+    display: none;
+  }
+}

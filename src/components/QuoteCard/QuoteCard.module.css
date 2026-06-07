@@ -1,0 +1,166 @@
+.card {
+  background: linear-gradient(135deg, rgba(88, 28, 135, 0.3) 0%, rgba(15, 23, 42, 0.9) 60%);
+  border: 1px solid rgba(159, 122, 234, 0.25);
+  border-radius: 20px;
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #9f7aea, #63b3ed, transparent);
+  border-radius: 20px 20px 0 0;
+}
+
+.card::after {
+  content: "";
+  position: absolute;
+  top: -40px;
+  right: -40px;
+  width: 120px;
+  height: 120px;
+  background: radial-gradient(circle, rgba(159, 122, 234, 0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: #9f7aea;
+  font-weight: 600;
+}
+
+.randomBtn {
+  background: rgba(159, 122, 234, 0.15);
+  border: 1px solid rgba(159, 122, 234, 0.3);
+  color: #9f7aea;
+  font-size: 0.72rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.2s ease, transform 0.1s ease;
+  letter-spacing: 0.3px;
+}
+
+.randomBtn:hover {
+  background: rgba(159, 122, 234, 0.25);
+  transform: scale(1.05);
+}
+
+.randomBtn:active {
+  transform: scale(0.97);
+}
+
+.quoteBody {
+  flex: 1;
+}
+
+.fadeIn {
+  animation: fadeIn 0.3s ease forwards;
+}
+
+.fadeOut {
+  animation: fadeOut 0.3s ease forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(-6px); }
+}
+
+.quoteIcon {
+  font-size: 3rem;
+  color: rgba(159, 122, 234, 0.4);
+  font-family: Georgia, serif;
+  line-height: 1;
+  display: block;
+  margin-bottom: -0.5rem;
+}
+
+.quoteText {
+  font-size: 1rem;
+  color: #e2e8f0;
+  line-height: 1.75;
+  margin: 0 0 0.85rem;
+  font-style: italic;
+  font-weight: 400;
+}
+
+.quoteAuthor {
+  font-size: 0.8rem;
+  color: #9f7aea;
+  margin: 0;
+  font-weight: 600;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.navBtn {
+  background: rgba(159, 122, 234, 0.1);
+  border: 1px solid rgba(159, 122, 234, 0.2);
+  color: #9f7aea;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease;
+  line-height: 1;
+}
+
+.navBtn:hover {
+  background: rgba(159, 122, 234, 0.2);
+}
+
+.dots {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+
+.dotBtn {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(159, 122, 234, 0.25);
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease, width 0.2s ease;
+  padding: 0;
+}
+
+.dotActive {
+  background: #9f7aea;
+  width: 18px;
+  border-radius: 3px;
+}

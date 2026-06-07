@@ -1,0 +1,76 @@
+.app {
+  min-height: 100vh;
+  background: #070d1a;
+  display: flex;
+  flex-direction: column;
+}
+
+.main {
+  flex: 1;
+  padding: 1.75rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+/* Row 1 */
+.topRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+.moodCardCol,
+.quoteCol {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Row 2 */
+.bottomRow {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 1.25rem;
+}
+
+.statsCol,
+.historyCol {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  padding: 1.25rem 2rem;
+  border-top: 1px solid rgba(99, 179, 237, 0.08);
+}
+
+.footer p {
+  font-size: 0.78rem;
+  color: #334155;
+  margin: 0;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .topRow,
+  .bottomRow {
+    grid-template-columns: 1fr;
+  }
+
+  .main {
+    padding: 1.25rem 1rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .main {
+    padding: 1rem;
+    gap: 1rem;
+  }
+}
